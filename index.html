@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For You 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+
+  /* YOUR IMAGE BACKGROUND */
+  background-image: url('bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  font-family: 'Dancing Script', cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  flex-direction: column;
+}
+
+.message {
+  text-align: center;
+  z-index: 10;
+  animation: heartbeat 1.1s infinite alternate;
+}
+
+.message h1 {
+  font-size: 46px;
+  color: #ff4d6d;
+  text-shadow: 
+     2px 2px 5px #d00000,
+     0 0 10px #ff758f;
+}
+
+.buttons {
+  margin-top: 20px;
+  z-index: 10;
+}
+
+button {
+  padding: 10px 25px;
+  font-size: 18px;
+  margin: 10px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: 'Dancing Script', cursive;
+}
+
+.yes {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background-color: #ccc;
+  color: black;
+}
+
+#reply {
+  margin-top: 20px;
+  font-size: 28px;
+  color: #d00000;
+  z-index: 10;
+}
+
+@keyframes heartbeat {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+/* Floating hearts background */
+.emoji {
+  position: absolute;
+  font-size: 18px;
+  animation: floatUp linear infinite;
+  opacity: 0.9;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(100vh);
+  }
+  to {
+    transform: translateY(-5vh);
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="message">
+  <h1>Aaj raat ko call, karoge??</h1>
+</div>
+
+<div class="buttons">
+  <button class="yes" onclick="yesClick()">YES 💖</button>
+  <button class="no" onclick="noClick()">NO 😔</button>
+</div>
+
+<div id="reply"></div>
+
+<script>
+
+function yesClick() {
+  document.getElementById("reply").innerHTML = "Yayyyyy! Waiting for your call 💞";
+}
+
+function noClick() {
+  document.getElementById("reply").innerHTML = "Ok yr 😔";
+}
+
+const emojis = ["💖","💛","💓","💕","💞","💗","💘"];
+
+for(let i=0; i<120; i++) {
+  let span = document.createElement("span");
+  span.classList.add("emoji");
+  span.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+  span.style.left = Math.random() * 100 + "vw";
+
+  span.style.animationDuration = Math.random() * 3 + 3 + "s";
+
+  span.style.fontSize = Math.random() * 12 + 16 + "px";
+
+  document.body.appendChild(span);
+}
+
+</script>
+
+</body>
+</html>
